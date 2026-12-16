@@ -83,7 +83,7 @@ class MapyCZClient:
             logger.error("Chyba: Požadavek vypršel (timeout).")
             return None
         except requests.exceptions.HTTPError as e:
-            logger.error(f"Chyba HTTP: {e}")
+            logger.error(f"Chyba HTTP: {e.response.status_code}")
             return None
 
     def get_route(self, start: tuple, end: tuple, mode: str) -> dict | None:
@@ -113,7 +113,7 @@ class MapyCZClient:
             logger.error("Chyba: Požadavek vypršel (timeout).")
             return None
         except requests.exceptions.HTTPError as e:
-            logger.error(f"Chyba HTTP: {e}")
+            logger.error(f"Chyba HTTP: {e.response.status_code}")
             return None
 
     def format_route(self, route_data: dict) -> str:
