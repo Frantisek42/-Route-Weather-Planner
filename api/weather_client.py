@@ -49,7 +49,7 @@ class WeatherClient:
             logger.error("Chyba: Požadavek vypršel (timeout).")
             return None
         except requests.exceptions.HTTPError as e:
-            logger.error(f"Chyba HTTP: {e}")
+            logger.error(f"Chyba HTTP: {e.response.status_code}")
             return None
 
     def get_weather_at_time(self, forecast: list, departure_time: datetime) -> dict | None:
